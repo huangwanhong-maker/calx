@@ -15,6 +15,7 @@ The stack lets a computation, written once, run on the CPU today and on other de
 | [`compiler/`](compiler/) | Passes and lowering | planned |
 | [`runtime/`](runtime/) | Device API, memory, queues, modules | planned |
 | [`scheduler/`](scheduler/) | When and where task graphs run | draft: a thread pool, task graphs by rank, dynamic loops |
+| [`simulation/`](simulation/) | Systems simulated by their events, sequentially or in logical processes on threads, with the same result | draft: Parallel DEVS components, conservative windows of the lookahead, coupled models, digests and snapshots ([decision 0021](../development/decisions/0021-discrete-event-simulation.md)) |
 | [`backends/`](backends/) | One plug-in per target | draft: the CPU's target description and lanes |
 
 ## 3. Invariants
