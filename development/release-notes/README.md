@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better. It i
 
 | Date | Commits |
 |---|---|
+| [2026-12-15](2026-12-15.md) | Formats narrower than double, emulated |
 | [2026-12-06](2026-12-06.md) | Discrete-event simulation; partitioning of hypergraphs and the quadratic assignment |
 | [2026-11-21](2026-11-21.md) | General band matrices and their LU factorisation with partial pivoting |
 | [2026-11-18](2026-11-18.md) | Greedy maximisation of submodular functions with a bound on the best |

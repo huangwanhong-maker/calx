@@ -1,0 +1,8 @@
+add_library(calx_number_systems INTERFACE)
+add_library(calx::number_systems ALIAS calx_number_systems)
+target_include_directories(calx_number_systems INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(calx_number_systems INTERFACE cxx_std_20)
+target_link_libraries(calx_number_systems INTERFACE calx::random)
+if(CALX_CHECKS)
+  calx_add_check(check_calx_formats SOURCES tests/check_formats.cpp LIBRARIES calx::number_systems)
+endif()

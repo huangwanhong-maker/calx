@@ -10,7 +10,7 @@ This layer provides general numerical algorithms on floating-point numbers and a
 
 | Module | Scope | Status |
 |---|---|---|
-| `number_systems` | IEEE formats, double-double, interval arithmetic, compensated summation | planned |
+| [`number_systems`](number_systems/) | IEEE formats, double-double, interval arithmetic, compensated summation | draft: formats narrower than double emulated, rounding to nearest, toward zero or stochastically ([decision 0023](../development/decisions/0023-reduced-precision-emulated.md)) |
 | [`linalg`](linalg/) | Numerical linear algebra: dense (BLAS kernels, factorisations, eigenproblems, least squares), sparse (compressed rows and columns, iterative solvers, preconditioners), functions of matrices, structured systems | draft: small dense and rectangular matrices, LU, solves and determinants, QR with column pivoting and least squares, Cholesky and band Cholesky, the exponential, compressed sparse rows, conjugate gradients, the symmetric eigenproblem and the eigenvalues of general matrices; small systems without allocation |
 | [`random`](random/) | Counter-based generators, streams keyed by purpose and entity, sampling of the standard distributions; quasi-random sequences | draft: Philox4x32-10 and the common distributions, gamma, beta, binomial and multinomial among them |
 | `approximation` | Polynomial, Chebyshev, rational and spline approximation; interpolation in one and many dimensions | planned |

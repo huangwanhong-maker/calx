@@ -31,6 +31,7 @@ Each record captures one decision that shapes the structure, interfaces or tooli
 | [0020](0020-band-lu.md) | General band matrices and their LU factorisation with partial pivoting, for nonsymmetric banded systems such as generators on a grid of cells | Accepted, provisionally |
 | [0021](0021-discrete-event-simulation.md) | Discrete-event simulation: Parallel DEVS components on integer ticks with channels of positive latency, logical processes in conservative windows of the lookahead, the same run for every partition; coupled models as components | Accepted, provisionally |
 | [0022](0022-partitioning-and-placement.md) | Capacitated k-way partitioning of hypergraphs by the connectivity metric, multilevel with k-way FM refinement, and the quadratic assignment problem with the Gilmore–Lawler bound and iterated local search | Accepted, provisionally |
+| [0023](0023-reduced-precision-emulated.md) | Floating-point formats narrower than double emulated in `numerics/number_systems`, rounding to nearest, toward zero or stochastically from a caller's stream, with the operations counted | Proposed |
 
 ## 2. Template
 

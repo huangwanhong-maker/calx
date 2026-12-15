@@ -26,6 +26,7 @@ endif()
 # numerics/verification first: it defines calx_add_check() for the others.
 add_subdirectory(numerics/verification)
 add_subdirectory(numerics/random)
+add_subdirectory(numerics/number_systems)
 add_subdirectory(numerics/linalg)
 add_subdirectory(numerics/integrators)
 add_subdirectory(numerics/special_functions)
