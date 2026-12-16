@@ -1,6 +1,6 @@
 # integrators: Ordinary Differential Equations
 
-*Status: draft (2026-10-29): explicit one-step methods; the θ-method for large linear systems ([decision 0011](../../development/decisions/0011-the-theta-method.md)); symplectic integrators, free and constrained ([decision 0012](../../development/decisions/0012-symplectic-integrators-and-small-systems.md)).* Nonlinear implicit, IMEX, differential-algebraic, delay and stochastic methods are planned (the infrastructure's map of the mathematics, §4).
+*Status: draft (2026-10-29): explicit one-step methods; the θ-method for large linear systems ([decision 0011](../../development/decisions/0011-the-theta-method.md)); symplectic integrators, free and constrained ([decision 0012](../../development/decisions/0012-symplectic-integrators-and-small-systems.md)); order 8 with dense output and events (2026-12-17, [decision 0024](../../development/decisions/0024-the-methods-beneath-astrodynamics.md), proposed).* Nonlinear implicit, IMEX, differential-algebraic, delay and stochastic methods are planned (the infrastructure's map of the mathematics, §4).
 
 ## 1. Purpose
 
@@ -10,6 +10,8 @@ Methods for x' = f(x) on vectors of fixed small dimension, knowing nothing of f;
 
 `runge_kutta.hpp`: `euler` (order 1), `heun` (order 2), `rk4` (order 4), and `dopri5`, the embedded pair of Dormand and Prince, of order 5(4), with error control per component, taking as many substeps of a step as its tolerance asks and carrying the last substep forward.
 
+`dop853.hpp`: `dop853`, Dormand and Prince's method of order 8 with error estimates of orders 5 and 3, and a continuous extension of order 7 evaluated only when asked for; `dop853_until`, stopping where a function of the state crosses zero in a stated direction.
+
 `symplectic.hpp`: `stormer_verlet(M⁻¹, ∇V, q, p, h)`, velocity Verlet for a separable Hamiltonian with a diagonal mass: symplectic, symmetric, of order 2, its energy bounded; `rattle(M⁻¹, ∇V, g, q, p, h, tol)`, RATTLE for holonomic constraints g(q) = 0 of full rank, the first half solved by Newton's method on the multipliers and the momentum projected onto the constraint's tangent space; `RattleStep`, the multipliers of both halves (the constraint's forces), the iterations and the residual.
 
 `theta.hpp`: `theta_step(A, a, m, y, c, h, θ, tol)`, one step of $(M+\theta hA)\,y'=(M-(1-\theta)hA)\,y+hc$ solved for the increment by linalg's preconditioned conjugate gradients (explicit Euler at θ = 0, Crank–Nicolson at ½, implicit Euler at 1), with its iterations and residual; `theta_matrix`, $M+\theta hA$ on $A$'s pattern; `theta_factor`, the stability function $R(z)=(1-(1-\theta)z)/(1+\theta z)$.
@@ -17,6 +19,8 @@ Methods for x' = f(x) on vectors of fixed small dimension, knowing nothing of f;
 ## 3. Checks
 
 `check_integrators.cpp`: the observed order of each fixed-step method on the damped oscillator; Dormand–Prince against its tolerance.
+
+`check_dop853.cpp` (13 checks): its order; Kepler's orbit of e = 0.6 carried a thousand radians and back; its dense output; Arenstorf's orbit closed after its period; events in each direction.
 
 `check_symplectic.cpp` (10 checks): Störmer–Verlet's modified energy on the oscillator, conserved to 10⁻¹³ over 10⁵ steps, and its phase; order 2 on the pendulum against Dormand–Prince; area kept; an orbit of e = 0.6 over a thousand periods without drift; RATTLE on the spherical pendulum, on the sphere and tangent to it to 10⁻¹⁵, its multipliers the normal force at order 2, reversible.
 
