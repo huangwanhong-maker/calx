@@ -101,6 +101,33 @@ inline Matrix solve(Matrix A, Matrix B) {
   return X;
 }
 
+// A x = b for one right-hand side, the same elimination.
+inline std::vector<double> solve(Matrix A, std::vector<double> b) {
+  const std::size_t n = A.n;
+  if (b.size() != n) throw std::invalid_argument("calx::linalg::solve: a right-hand side of the matrix's order");
+  for (std::size_t c = 0; c < n; c++) {
+    std::size_t p = c;
+    for (std::size_t r = c + 1; r < n; r++)
+      if (std::fabs(A(r, c)) > std::fabs(A(p, c))) p = r;
+    if (A(p, c) == 0) throw std::runtime_error("calx::linalg::solve: singular matrix");
+    if (p != c) {
+      for (std::size_t j = c; j < n; j++) std::swap(A(c, j), A(p, j));
+      std::swap(b[c], b[p]);
+    }
+    for (std::size_t r = c + 1; r < n; r++) {
+      const double f = A(r, c) / A(c, c);
+      if (f == 0) continue;
+      for (std::size_t j = c; j < n; j++) A(r, j) -= f * A(c, j);
+      b[r] -= f * b[c];
+    }
+  }
+  for (std::size_t r = n; r-- > 0;) {
+    for (std::size_t k = r + 1; k < n; k++) b[r] -= A(r, k) * b[k];
+    b[r] /= A(r, r);
+  }
+  return b;
+}
+
 // The LU factors of A with partial pivoting, in place: U on and above the diagonal, the
 // multipliers of L below it; the sign of the row permutation. A zero pivot leaves the rest unfactored.
 struct Lu {

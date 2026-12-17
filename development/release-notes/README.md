@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better. It i
 
 | Date | Commits |
 |---|---|
+| [2026-12-18](2026-12-18.md) | Numerics for stellar structure and cosmological spectra |
 | [2026-12-17](2026-12-17.md) | The methods beneath astrodynamics: an integrator of order 8 with events, systems of nonlinear equations, Riccati's equations, and second-order cone programs |
 | [2026-12-15](2026-12-15.md) | Formats narrower than double, emulated |
 | [2026-12-06](2026-12-06.md) | Discrete-event simulation; partitioning of hypergraphs and the quadratic assignment |

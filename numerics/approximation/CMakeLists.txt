@@ -1,0 +1,7 @@
+add_library(calx_approximation INTERFACE)
+add_library(calx::approximation ALIAS calx_approximation)
+target_include_directories(calx_approximation INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(calx_approximation INTERFACE cxx_std_20)
+if(CALX_CHECKS)
+  calx_add_check(check_calx_spline SOURCES tests/check_spline.cpp LIBRARIES calx::approximation)
+endif()
